@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Zoho Email Campaign Form – Hosachiguru</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --green-deep: #1a3c2e;
+    --green-mid:  #2d6a4f;
+    --green-light:#52b788;
+    --gold:       #c9a84c;
+    --cream:      #f8f9f5;
+    --text-dark:  #1c1c1c;
+    --text-muted: #6b7b6e;
+    --border:     #dde8e1;
+    --white:      #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+
+  .card {
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: 0 4px 32px rgba(26,60,46,0.08);
+    width: 100%;
+    max-width: 480px;
+    overflow: hidden;
+  }
+
+  /* Header */
+  .card-header {
+    background: var(--green-deep);
+    padding: 2rem 2.4rem;
+    border-bottom: 3px solid var(--gold);
+  }
+
+  .form-tag {
+    display: inline-block;
+    background: rgba(201,168,76,0.15);
+    color: var(--gold);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    border-radius: 20px;
+    margin-bottom: 0.9rem;
+    border: 1px solid rgba(201,168,76,0.3);
+  }
+
+  .header-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.3;
+    margin-bottom: 0.4rem;
+  }
+
+  .header-sub {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+  }
+
+  /* Form body */
+  .card-body {
+    padding: 2rem 2.4rem 2.4rem;
+  }
+
+  .field-group {
+    margin-bottom: 1.2rem;
+  }
+
+  label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.4rem;
+  }
+
+  label .req { color: var(--green-light); margin-left: 2px; }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.92rem;
+    color: var(--text-dark);
+    background: var(--white);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--green-light);
+    box-shadow: 0 0 0 3px rgba(82,183,136,0.1);
+  }
+
+  .select-wrap { position: relative; }
+  .select-wrap::after {
+    content: '▾';
+    position: absolute;
+    right: 14px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--green-mid);
+    font-size: 0.85rem;
+    pointer-events: none;
+  }
+
+  textarea { resize: vertical; min-height: 85px; }
+
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+  }
+  @media(max-width: 480px) { .row-2 { grid-template-columns: 1fr; } }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 1.4rem 0;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--green-mid);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+
+  .btn-submit {
+    width: 100%;
+    padding: 0.85rem;
+    background: var(--green-deep);
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 0.4rem;
+  }
+
+  .btn-submit:hover { background: var(--green-mid); transform: translateY(-1px); }
+  .btn-submit:active { transform: translateY(0); }
+
+  .privacy {
+    text-align: center;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    margin-top: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .privacy::before { content: '🔒'; font-size: 0.7rem; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="card-header">
+    <div class="form-tag">Hosachiguru Managed Farmlands</div>
+    <h1 class="header-title">Convenient Time<br/>to Connect</h1>
+    <p class="header-sub">We'll reach out at a time that works best for you</p>
+  </div>
+
+  <div class="card-body">
+    <form
+      action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=00D5j00000366dV"
+      method="POST"
+      id="hcg-form"
+    >
+      <!-- ── Hidden Salesforce Fields ── -->
+      <input type="hidden" name="debug" value="1" />
+      <input type="hidden" name="debugEmail" value="rishi@hosachiguru.com" />
+      <input type="hidden" name="oid"           value="00D5j00000366dV" />
+      <input type="hidden" name="retURL"        value="https://www.hosachiguru.com" />
+      <input type="hidden" name="lead_source"   value="Broadcast Campaign" />
+      <input type="hidden" name="00N5j000006RzNO" value="Email -Zoho" />
+      <input type="hidden" name="Campaign_ID"   value="701e200000SWlZxAAL" />
+      <input type="hidden" name="member_status" value="Responded" />
+      <input type="hidden" name="status"        value="Open - Not Contacted" />
+      <!-- ────────────────────────────── -->
+
+      <p class="section-label">Your Details</p>
+
+      <div class="row-2">
+        <div class="field-group">
+          <label for="first_name">First Name <span class="req">*</span></label>
+          <input type="text" id="first_name" name="first_name" placeholder="Ravi" required />
+        </div>
+        <div class="field-group">
+          <label for="last_name">Last Name <span class="req">*</span></label>
+          <input type="text" id="last_name" name="last_name" placeholder="Kumar" required />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="email">Email Address <span class="req">*</span></label>
+        <input type="email" id="email" name="email" placeholder="ravi@example.com" required />
+      </div>
+
+      <div class="field-group">
+        <label for="phone">Phone Number <span class="req">*</span></label>
+        <input type="tel" id="phone" name="mobile" placeholder="+91 98765 43210" required />
+      </div>
+
+      <div class="divider"></div>
+      <p class="section-label">Your Preferences</p>
+
+      <div class="field-group">
+        <label for="callback_time">Convenient Time to Call <span class="req">*</span></label>
+        <div class="select-wrap">
+          <select id="callback_time" name="00Ne20000053hbp" required>
+            <option value="" disabled selected>Select a time slot</option>
+            <option value="Weekdays, 10 am – 1 pm">Weekdays, 10 am – 1 pm</option>
+            <option value="Weekdays, 2 pm – 6 pm">Weekdays, 2 pm – 6 pm</option>
+            <option value="Weekend, Morning">Weekend, Morning</option>
+            <option value="Weekend, Evening">Weekend, Evening</option>
+            <option value="Any Time">Any Time</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="comm_mode">Preferred Mode of Communication</label>
+        <div class="select-wrap">
+          <select id="comm_mode" name="00Ne20000053hf3">
+            <option value="" disabled selected>Select preference</option>
+            <option value="Phone Call">Phone Call</option>
+            <option value="WhatsApp">WhatsApp</option>
+            <option value="Email">Email</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="notes">Anything specific you'd like us to know?</label>
+        <textarea id="notes" name="00Ne20000053hjt" placeholder="E.g. interested project, budget range, best time to visit..."></textarea>
+      </div>
+
+      <button type="submit" class="btn-submit">Request a Callback →</button>
+      <p class="privacy">Your information is secure and will never be shared</p>
+
+    </form>
+  </div>
+</div>
+
+</body>
+</html>
